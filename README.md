@@ -8,6 +8,16 @@ Use a pill-shaped tab bar with animated selection, optional drag-to-select, and 
 
 **Platforms** · Android, iOS, JVM desktop, and Compose Wasm.
 
+Scroll down to hide the labels and bring the tabs closer together. Scroll up to expand the bar again.
+
+<p align="center">
+  <img src="docs/images/scroll.gif" width="390" alt="The Discover tab stays selected as the bar minimizes and expands during scrolling">
+</p>
+
+| Expanded | Minimized |
+| :---: | :---: |
+| ![Discover, Saved and Profile with labels](docs/images/expanded.png) | ![The same three tabs with icons only](docs/images/minimized.png) |
+
 ## Quick start
 
 Add `mavenCentral()` and `google()` to your Gradle repositories. In your Compose Multiplatform module:
