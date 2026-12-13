@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import kotlin.math.abs
 import kotlin.math.sign
 
@@ -78,7 +78,7 @@ class PillScrollThresholdConnection(
 @Composable
 fun rememberPillBarScrollBehavior(
     minimizeBehavior: PillMinimizeBehavior = PillMinimizeBehavior.Never,
-    threshold: androidx.compose.ui.unit.Dp = 32.dp,
+    threshold: Dp = PillMinimizeMotion.DefaultScrollThreshold,
 ): PillBarScrollBehavior {
     val pixels = with(androidx.compose.ui.platform.LocalDensity.current) { threshold.toPx() }
     return remember(minimizeBehavior, pixels) { PillBarScrollBehavior(minimizeBehavior, pixels) }

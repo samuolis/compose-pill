@@ -57,3 +57,15 @@ Android, iOS, JVM, and Wasm build checks run in CI. The JVM suite covers bar int
 | Desktop | `./gradlew :sample:run` |
 | Browser | `./gradlew :sample:wasmJsBrowserDevelopmentWebpack` |
 | iOS simulator | `./gradlew :sample:linkDebugFrameworkIosSimulatorArm64`, then open `iosApp/PillSample.xcodeproj` |
+
+### Custom stacked bars
+
+Animate once and use the same progress for the bar and its contents.
+
+```kotlin
+val progress = animatePillMinimizeProgress(minimized = !expanded, motionEnabled = motionEnabled)
+val motion = PillMinimizeMotion(progress)
+val width = motion.scaled(expandedWidth)
+```
+
+Pass `motion.offsets` to `PillNavigationItemContent` as `stackedOffsets` and apply `motion.labelAlpha` to the label. Reserve the full expanded height and align the surface to the bottom.

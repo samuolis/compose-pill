@@ -91,6 +91,16 @@ class PillScrollTest {
 
 class PillMinimizeMotionTest {
     @Test
+    fun customScaleAndReducedActionTargetRespectBounds() {
+        val compact = PillMinimizeMotion(2f, compactScale = 0.75f)
+        assertEquals(48f, compact.barHeight.value)
+        assertEquals(48f, compact.actionSize.value)
+        assertEquals(9f, compact.offsets.icon.value)
+        assertEquals(64f, PillMinimizeMotion(-1f).barHeight.value)
+        kotlin.test.assertFailsWith<IllegalArgumentException> { PillMinimizeMotion(0f, 0.5f) }
+    }
+
+    @Test
     fun stackedGeometryMatchesRankerThroughoutTheTransition() {
         for (step in 0..100) {
             val progress = step / 100f

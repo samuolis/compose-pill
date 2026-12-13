@@ -1,9 +1,6 @@
 package io.github.samuolis.pill
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -50,22 +47,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
-
-/** One reversible progress value keeps the surface, indicator, icons and labels in sync. */
-internal class PillMinimizeMotion(progress: Float) {
-    val scale = 1f - 0.2f * progress
-    val inset = 4.dp * scale
-    val itemHeight = 56.dp * scale
-    val actionGap = lerp(12.dp, 4.dp, progress)
-    val labelAlpha = (1f - progress / 0.4f).coerceIn(0f, 1f)
-    val offsets = PillStackedOffsets(
-        icon = lerp(7.dp, (56.dp * 0.8f - 24.dp) / 2, progress),
-        label = 32.dp,
-    )
-}
 
 class PillNavigationItem(
     val key: String,
@@ -115,16 +98,9 @@ fun PillNavigationBar(
     val itemKeys = items.map { it.key to it.enabled }
     LaunchedEffect(selectedKey, itemKeys) { scrub.cancel() }
     val stacked = itemLayout == PillItemLayout.Vertical && fontScale <= 1.3f
-    val target = if (stacked && !expanded) 1f else 0f
-    val animated by animateFloatAsState(
-        targetValue = target,
-        animationSpec = if (motionEnabled) spring(
-            dampingRatio = Spring.DampingRatioNoBouncy,
-            stiffness = Spring.StiffnessMediumLow,
-        ) else snap(),
-        label = "pill-minimize",
+    val motion = PillMinimizeMotion(
+        animatePillMinimizeProgress(minimized = stacked && !expanded, motionEnabled = motionEnabled),
     )
-    val motion = PillMinimizeMotion(if (motionEnabled) animated.coerceIn(0f, 1f) else target)
     Row(
         modifier,
         horizontalArrangement = Arrangement.spacedBy(motion.actionGap, Alignment.CenterHorizontally),
