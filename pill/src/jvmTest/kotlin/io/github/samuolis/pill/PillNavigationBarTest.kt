@@ -203,6 +203,43 @@ class PillNavigationBarTest {
         compose.runOnIdle { assertEquals("search", selected); assertEquals(1, expansions) }
     }
 
+    @Test fun stackedBarScalesFromItsMeasuredWidthAndStaysBottomAnchored() {
+        var expanded by mutableStateOf(true)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f)) {
+                Box(Modifier.width(360.dp)) {
+                    PillNavigationBar(
+                        items = listOf("Home", "Saved", "Profile").map {
+                            PillNavigationItem(it, it, icon = { BasicText("I") })
+                        },
+                        selectedKey = "Profile", onSelect = {}, expanded = expanded,
+                        modifier = Modifier.width(360.dp),
+                        style = PillBarDefaults.solid(),
+                    )
+                }
+            }
+        }
+        fun bounds() = compose.onNodeWithContentDescription("Profile").fetchSemanticsNode().boundsInRoot
+        val initial = bounds()
+        assertEquals(56f, initial.height)
+        compose.runOnIdle { expanded = false }
+        compose.mainClock.advanceTimeBy(96)
+        val middle = bounds()
+        kotlin.test.assertTrue(middle.height in 46f..55f)
+        assertEquals(initial.width * middle.height / initial.height, middle.width, 2f)
+        assertEquals(initial.bottom, middle.bottom, 1f)
+        compose.mainClock.advanceTimeBy(800)
+        val compact = bounds()
+        assertEquals(45f, compact.height)
+        assertEquals(321f, compact.right, 1f)
+        assertEquals(94f, compact.width, 1f)
+        assertEquals(initial.bottom, compact.bottom, 1f)
+        compose.runOnIdle { expanded = true }
+        compose.mainClock.advanceTimeBy(800)
+        assertEquals(initial, bounds())
+    }
+
     @Test fun largeTextKeepsCompactNavigationLabelsVisible() {
         compose.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) {

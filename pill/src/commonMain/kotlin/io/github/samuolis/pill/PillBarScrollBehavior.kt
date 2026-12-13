@@ -22,7 +22,11 @@ class PillBarScrollBehavior internal constructor(
 ) {
     var expanded by mutableStateOf(true)
         private set
-    private val scrollObserver = PillScrollThresholdConnection(threshold) { scrollingDown ->
+    private val scrollObserver = PillScrollThresholdConnection(
+        thresholdPx = threshold,
+        includeSideEffects = true,
+        inclusiveThreshold = false,
+    ) { scrollingDown ->
         if (behavior == PillMinimizeBehavior.OnScrollDown) expanded = !scrollingDown
     }
 
@@ -74,7 +78,7 @@ class PillScrollThresholdConnection(
 @Composable
 fun rememberPillBarScrollBehavior(
     minimizeBehavior: PillMinimizeBehavior = PillMinimizeBehavior.Never,
-    threshold: androidx.compose.ui.unit.Dp = 24.dp,
+    threshold: androidx.compose.ui.unit.Dp = 32.dp,
 ): PillBarScrollBehavior {
     val pixels = with(androidx.compose.ui.platform.LocalDensity.current) { threshold.toPx() }
     return remember(minimizeBehavior, pixels) { PillBarScrollBehavior(minimizeBehavior, pixels) }
