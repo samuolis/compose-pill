@@ -88,7 +88,7 @@ fun PillDemo() {
     val behavior = rememberPillBarScrollBehavior(PillMinimizeBehavior.OnScrollDown)
     val destinations = listOf("discover" to HomeIcon, "saved" to SavedIcon, "profile" to ProfileIcon).map { (key, icon) ->
         PillNavigationItem(key, key.replaceFirstChar { it.uppercase() }, icon = { active ->
-            Image(icon, contentDescription = null, modifier = Modifier.size(21.dp),
+            Image(icon, contentDescription = null, modifier = Modifier.size(24.dp),
                 colorFilter = ColorFilter.tint(if (active) Accent else Muted))
         })
     }
@@ -150,7 +150,17 @@ fun PillDemo() {
                     BasicText("Tap a destination or drag across the bar. Scroll to see it compact.", Modifier.padding(top = 18.dp), style = TextStyle(fontFamily = uiFont, color = Muted, fontSize = 13.sp, lineHeight = 19.sp))
                 }
             }
-            items(listOf("Design systems" to "Updated today · 12 items", "Mobile patterns" to "Updated yesterday · 8 items", "Product ideas" to "Updated this week · 6 items", "Inspiration" to "Your favorite places to start")) { (title, description) ->
+            items(
+                listOf(
+                    "Design systems" to "Updated today · 12 items",
+                    "Mobile patterns" to "Updated yesterday · 8 items",
+                    "Product ideas" to "Updated this week · 6 items",
+                    "Inspiration" to "Your favorite places to start",
+                    "Typography" to "Type scales and font pairings",
+                    "Motion" to "Transitions and gestures",
+                    "Color palettes" to "Saved color combinations",
+                )
+            ) { (title, description) ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 5.dp)
                     .background(Color.White, RoundedCornerShape(16.dp)).padding(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {

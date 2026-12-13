@@ -31,11 +31,11 @@ The supplied host moves the bar with safe-drawing insets; consumers needing a di
 
 `PillBarDefaults.solid()`, `frosted()` and `glass()` return a `PillBarStyle`; copy it to use your Compose colors, shape and dimensions. Frost and Glass are custom effects rendered by Haze. They are not Apple system Liquid Glass. Unsupported effects may fall back; Glass with a non-rounded shape uses Frosted. `PillProgressiveBackdrop` draws within the supplied modifier bounds, with start/end intensities from zero to one.
 
-Set `motionEnabled = false` when reduced motion is requested. Use a solid style for reduced transparency or when contrast over content is inadequate. The library does not currently read every operating-system accessibility preference automatically. At font scale above 1.3, the bar keeps labels expanded. If destinations cannot fit at 48 dp each, the row scrolls horizontally and disables scrub. The bar brings an offscreen selected destination into view.
+Set `motionEnabled = false` when reduced motion is requested. Use a solid style for reduced transparency or when contrast over content is inadequate. The library does not currently read every operating-system accessibility preference automatically. Horizontal items and text above 1.3× font scale stay expanded. Stacked items shrink to 80% of the measured bar size. Labels fade during the first 40% of the transition. If destinations cannot fit at 48 dp each, the row scrolls horizontally and disables scrub. The bar brings an offscreen selected destination into view.
 
 ## Scrolling
 
-`rememberPillBarScrollBehavior(PillMinimizeBehavior.OnScrollDown)` supplies a nested-scroll observer and expanded state. Attach its `nestedScrollConnection` to the scroll owner and pass `behavior.expanded` and `behavior::expand` to the bar. The default is `Never`. The observer does not consume the page's scroll. Users can still activate individual destinations when compact.
+`rememberPillBarScrollBehavior(PillMinimizeBehavior.OnScrollDown)` supplies a nested-scroll observer and expanded state. Attach its `nestedScrollConnection` to the scroll owner and pass `behavior.expanded` and `behavior::expand` to the bar. The default is `Never`. The bar minimizes after more than 32 dp of downward scrolling by default, including flings. Reversing direction resets the distance. The observer never consumes scroll. Users can still activate individual destinations when compact.
 
 Apps that own the bar's state and animation can attach a `PillScrollThresholdConnection` to their scroll owner. It reports direction after the configured pixel threshold and resets the accumulated distance when direction reverses. By default it observes direct input and includes equality at the threshold. Set `includeSideEffects = true` to observe flings and other non-input scroll, or `inclusiveThreshold = false` to require movement past the threshold.
 
@@ -57,3 +57,15 @@ Android, iOS, JVM, and Wasm build checks run in CI. The JVM suite covers bar int
 | Desktop | `./gradlew :sample:run` |
 | Browser | `./gradlew :sample:wasmJsBrowserDevelopmentWebpack` |
 | iOS simulator | `./gradlew :sample:linkDebugFrameworkIosSimulatorArm64`, then open `iosApp/PillSample.xcodeproj` |
+
+### Custom stacked bars
+
+Animate once and use the same progress for the bar and its contents.
+
+```kotlin
+val progress = animatePillMinimizeProgress(minimized = !expanded, motionEnabled = motionEnabled)
+val motion = PillMinimizeMotion(progress)
+val width = motion.scaled(expandedWidth)
+```
+
+Pass `motion.offsets` to `PillNavigationItemContent` as `stackedOffsets` and apply `motion.labelAlpha` to the label. Reserve the full expanded height and align the surface to the bottom.

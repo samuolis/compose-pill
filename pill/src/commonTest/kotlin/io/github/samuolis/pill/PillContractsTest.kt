@@ -71,20 +71,46 @@ class PillScrollTest {
     }
 
     @Test
-    fun minimizesOnlyOnConsumedUserScrollAndExpandsOnReverse() {
+    fun minimizesPastThresholdIncludingFlingsAndExpandsOnReverse() {
         val state = PillBarScrollBehavior(PillMinimizeBehavior.OnScrollDown, 20f)
         val connection = state.nestedScrollConnection
         val zero = androidx.compose.ui.geometry.Offset.Zero
         val user = androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput
-        connection.onPostScroll(Offset(0f, -100f), zero, NestedScrollSource.SideEffect)
+        connection.onPostScroll(Offset(0f, -8f), zero, NestedScrollSource.SideEffect)
         kotlin.test.assertTrue(state.expanded)
         connection.onPostScroll(Offset(0f, -12f), zero, user)
         kotlin.test.assertTrue(state.expanded)
-        connection.onPostScroll(Offset(0f, -8f), zero, user)
+        connection.onPostScroll(Offset(0f, -1f), zero, NestedScrollSource.SideEffect)
         kotlin.test.assertFalse(state.expanded)
         connection.onPostScroll(androidx.compose.ui.geometry.Offset(0f, 25f), zero, user)
         kotlin.test.assertTrue(state.expanded)
         connection.onPostScroll(zero, androidx.compose.ui.geometry.Offset(0f, -100f), user)
         kotlin.test.assertTrue(state.expanded)
+    }
+}
+
+class PillMinimizeMotionTest {
+    @Test
+    fun customScaleAndReducedActionTargetRespectBounds() {
+        val compact = PillMinimizeMotion(2f, compactScale = 0.75f)
+        assertEquals(48f, compact.barHeight.value)
+        assertEquals(48f, compact.actionSize.value)
+        assertEquals(9f, compact.offsets.icon.value)
+        assertEquals(64f, PillMinimizeMotion(-1f).barHeight.value)
+        kotlin.test.assertFailsWith<IllegalArgumentException> { PillMinimizeMotion(0f, 0.5f) }
+    }
+
+    @Test
+    fun stackedGeometryMatchesRankerThroughoutTheTransition() {
+        for (step in 0..100) {
+            val progress = step / 100f
+            val motion = PillMinimizeMotion(progress)
+            val scale = 1f - 0.2f * progress
+            assertEquals(64f * scale, (motion.itemHeight + motion.inset * 2).value, 0.0001f)
+            assertEquals(7f + 3.4f * progress, motion.offsets.icon.value, 0.0001f)
+            assertEquals(32f, motion.offsets.label.value)
+            assertEquals((1f - 2.5f * progress).coerceAtLeast(0f), motion.labelAlpha, 0.0001f)
+            assertEquals(12f - 8f * progress, motion.actionGap.value, 0.0001f)
+        }
     }
 }
