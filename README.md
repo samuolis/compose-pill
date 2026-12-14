@@ -1,8 +1,8 @@
 # Compose Pill
 
-**Floating navigation and glass surfaces for Compose Multiplatform.**
+**A floating bottom navigation bar for Compose Multiplatform and Jetpack Compose.**
 
-Use a pill-shaped tab bar with animated selection, optional drag-to-select, and scroll-to-minimize behavior. Your app owns the selected destination and navigation.
+Build a Revolut-style tab bar with a glass, frosted or solid surface. Tap a tab or drag to select it. Your app controls navigation.
 
 [Documentation](https://samuolis.github.io/compose-pill/) · [Live demo](https://samuolis.github.io/compose-pill/demo/) · [Releases](https://github.com/samuolis/compose-pill/releases) · [Klibs.io](https://klibs.io/project/samuolis/compose-pill)
 
