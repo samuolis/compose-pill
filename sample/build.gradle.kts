@@ -12,13 +12,13 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":pill"))
-            implementation("org.jetbrains.compose.components:components-resources:1.12.2")
+            implementation("org.jetbrains.compose.components:components-resources:1.13.0")
         }
         val iosMain = create("iosMain") { dependsOn(commonMain.get()) }
         getByName("iosArm64Main").dependsOn(iosMain)
         getByName("iosSimulatorArm64Main").dependsOn(iosMain)
         jvmMain.dependencies { implementation(compose.desktop.currentOs) }
-        wasmJsMain.dependencies { implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0") }
+        wasmJsMain.dependencies { implementation("org.jetbrains.kotlinx:kotlinx-browser:0.6.1") }
     }
 }
 compose.desktop { application { mainClass = "io.github.samuolis.pill.sample.MainKt" } }
