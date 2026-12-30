@@ -35,13 +35,13 @@ kotlin {
             api(compose.runtime)
             api(compose.foundation)
             api(compose.ui)
-            implementation("dev.chrisbanes.haze:haze:2.1.0")
-            implementation("dev.chrisbanes.haze:haze-blur:2.1.0")
-            implementation("dev.chrisbanes.haze:haze-glass:2.1.0")
+            implementation("dev.chrisbanes.haze:haze:2.3.0")
+            implementation("dev.chrisbanes.haze:haze-blur:2.3.0")
+            implementation("dev.chrisbanes.haze:haze-glass:2.3.0")
         }
         commonTest.dependencies { implementation(kotlin("test")) }
         jvmTest.dependencies {
-            implementation("org.jetbrains.compose.ui:ui-test-junit4:1.12.2")
+            implementation("org.jetbrains.compose.ui:ui-test-junit4:1.13.0")
             implementation(compose.desktop.currentOs)
         }
     }
